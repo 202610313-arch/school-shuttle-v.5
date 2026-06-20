@@ -1,0 +1,369 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Malgun Gothic', sans-serif;
+}
+
+body {
+    background-color: #f5f7fb;
+    color: #333;
+    padding: 15px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #ff4757;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 0.9rem;
+    color: #57606f;
+}
+
+/* 메인 컨테이너 구조 기본값 (PC) */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+}
+
+/* 메뉴 섹션 디자인 (PC에서는 가로배치로 크게) */
+.menu-section {
+    flex: 1;
+    min-width: 320px;
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+#menuList {
+    list-style: none;
+    overflow-y: auto;
+    max-height: 600px;
+    background: #fafafa;
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.main-content {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+section {
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-size: 1.15rem;
+    color: #2f3542;
+    border-bottom: 2px solid #f1f2f6;
+    padding-bottom: 8px;
+}
+
+.tip {
+    font-size: 0.8rem;
+    color: #1e90ff;
+    font-weight: normal;
+    display: block;
+    margin-top: 4px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 8px;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.menu-item:hover {
+    background-color: #e8f4ff;
+}
+
+.menu-item .price {
+    font-weight: bold;
+    color: #ff4757;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.input-group input[readonly] {
+    background-color: #f8f9fa;
+    color: #2f3542;
+    font-weight: bold;
+}
+
+.btn-clear {
+    position: absolute;
+    right: 10px;
+    top: 32px;
+    background: #747d8c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.price-notice {
+    background-color: #fff8ee;
+    border: 1px solid #ffeaa7;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    color: #d63031;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.order-item {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #2ed573;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.order-item.processing {
+    border-left: 5px solid #ffa500;
+    background: #fffaf0;
+}
+
+.order-info {
+    flex: 1;
+    padding-right: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 3px 6px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+.status-badge.waiting { background: #2ed573; color: white; }
+.status-badge.active { background: #ffa500; color: white; }
+
+.btn-accept, .btn-chat-open {
+    padding: 10px 14px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+.btn-accept { background-color: #2ed573; }
+.btn-chat-open { background-color: #1e90ff; }
+
+/* 피드백 건의함 */
+.feedback-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.feedback-form input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.feedback-form button {
+    padding: 10px 16px;
+    background: #2f3542;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+.feedback-list {
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f1f2f6;
+    padding: 10px;
+    border-radius: 6px;
+}
+.feedback-card {
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    border-left: 3px solid #747d8c;
+}
+
+/* 대화방 */
+.chat-container {
+    max-width: 600px;
+    margin: 10px auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+    overflow: hidden;
+}
+.chat-header {
+    background: #2f3542;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.btn-back, .btn-complete {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.btn-back { background: #57606f; color: white; }
+.btn-complete { background: #2ed573; color: white; }
+.chat-info-bar {
+    background: #f1f2f6;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #ddd;
+}
+.chat-window {
+    flex: 1;
+    padding: 15px;
+    background: #e3edf7;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.chat-bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+}
+.chat-bubble.requester { background: white; align-self: flex-start; border-top-left-radius: 0; }
+.chat-bubble.acceptor { background: #ffeaa7; align-self: flex-end; border-top-right-radius: 0; }
+.chat-input-group {
+    display: flex;
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #eee;
+    gap: 8px;
+}
+.chat-input-group input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.chat-input-group button {
+    padding: 12px 18px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* 📱 [긴급수정] 스마트폰/모바일 디스플레이 절대 방어 코드 패치 */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    .container { 
+        flex-direction: column !important; /* 무조건 세로로 한줄 배치 */
+        display: block !important;       /* 차례대로 쌓이도록 설정 */
+    }
+    .menu-section { 
+        width: 100% !important;
+        height: 350px !important;       /* 모바일 전용 높이 강제 지정 */
+        margin-bottom: 20px !important;  /* 하단 컴포넌트와의 간격 확보 */
+        display: flex !important;       /* 사라지지 않게 속성 고정 */
+    }
+    #menuList {
+        max-height: 240px !important;   /* 리스트가 내부에서 정상 스크롤 되도록 유도 */
+    }
+    .main-content {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .order-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+    .btn-accept, .btn-chat-open {
+        width: 100% !important;
+        text-align: center !important;
+    }
+}
